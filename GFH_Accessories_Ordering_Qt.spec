@@ -16,6 +16,7 @@ a = Analysis(
     binaries=[],
     datas=[
         ('splash.png', '.'),
+        ('GFH_icon.ico', '.'),
         ('assets', 'assets'),
         ('GFH_Telecom_Logo.png', '.'),
         ('stores.json', '.'),
