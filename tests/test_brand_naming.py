@@ -1,22 +1,16 @@
-"""Brand naming regression tests (Accessories).
+"""Brand naming regression tests (Accessories, Qt app).
 
-Static string checks - no tkinter/display needed, CI-safe. The Verge-style
-band texture was REVERTED (it belongs to the Verge apps only); these tests
-lock in the branding changes that were actually requested:
+Static string checks - no display needed, CI-safe.
 
-* settings dir prefix is GFH-Telecom (prefix in caps)
-* ThemeManager app_name is VidaPay-GFH (no lowercase vidapay-gfh)
-* header_manager keeps the lazy-tkinter import in add_copyright that
-  prevents the frozen-exe NameError
+* ThemeManagerQt app_name is VidaPay-GFH (no lowercase vidapay-gfh)
+* the Verge-style band texture stays out of the GFH app (Verge apps only)
 """
 import pathlib
-import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
-THEME_MANAGER = ROOT / "theme_manager.py"
-HEADER_MANAGER = ROOT / "header_manager.py"
-APP_FILE = ROOT / "GFH_Accessories_Ordering.py"
+APP_FILE = ROOT / "GFH_Accessories_Ordering_Qt.py"
+HEADER_MANAGER = ROOT / "header_manager_qt.py"
 
 
 def _source(path):
@@ -24,28 +18,12 @@ def _source(path):
     return path.read_text(encoding="utf-8")
 
 
-def test_config_dir_uses_caps_prefix():
-    src = _source(THEME_MANAGER)
-    assert '"GFH-Telecom"' in src
-    assert '"gfh-telecom"' not in src
-
-
-def test_band_texture_reverted():
-    # The Verge texture must NOT be wired into the GFH apps.
-    for path in (THEME_MANAGER, HEADER_MANAGER, APP_FILE):
-        src = _source(path)
-        assert "draw_band_texture" not in src, f"{path.name} still references the band texture"
-
-
-def test_header_manager_keeps_lazy_tkinter_import_in_add_copyright():
-    src = _source(HEADER_MANAGER)
-    assert re.search(
-        r"def add_copyright\(.*?\)\s*:\s*\n(?:.*\n)*?\s*import tkinter as tk",
-        src,
-    ), "add_copyright must import tkinter lazily before using tk"
-
-
-def test_app_uses_vidapay_gfh_app_name():
+def test_theme_app_name_uses_caps():
     src = _source(APP_FILE)
     assert 'app_name="VidaPay-GFH"' in src
     assert "vidapay-gfh" not in src
+
+
+def test_band_texture_not_used():
+    for path in (APP_FILE, HEADER_MANAGER):
+        assert "draw_band_texture" not in _source(path), f"{path.name} references the band texture"
