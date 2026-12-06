@@ -9,7 +9,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
-APP_FILE = ROOT / "GFH_Accessories_Ordering_Qt.py"
+APP_FILE = ROOT / "GFH_Accessories_Ordering.py"
 HEADER_MANAGER = ROOT / "header_manager_qt.py"
 
 

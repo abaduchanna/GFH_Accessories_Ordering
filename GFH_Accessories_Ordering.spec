@@ -4,14 +4,14 @@ _year = _dt.date.today().year
 
 SPEC_DOC = f"""PyInstaller spec (PySide6/Qt build)
 Developed by www.3SVerse.com © {_year}
-Build command: pyinstaller GFH_Accessories_Ordering_Qt.spec
+Build command: pyinstaller GFH_Accessories_Ordering.spec
 """
 
 
 block_cipher = None
 
 a = Analysis(
-    ['GFH_Accessories_Ordering_Qt.py'],
+    ['GFH_Accessories_Ordering.py'],
     pathex=['.'],
     binaries=[],
     datas=[
@@ -116,7 +116,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name='GFH_Accessories_Ordering_Qt',
+    name='GFH_Accessories_Ordering',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

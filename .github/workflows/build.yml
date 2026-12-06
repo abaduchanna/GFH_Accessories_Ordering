@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         app:
-          - GFH_Accessories_Ordering_Qt
+          - GFH_Accessories_Ordering
 
     steps:
       - name: Checkout
